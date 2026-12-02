@@ -2,6 +2,7 @@
   "name": "playwright-test-framework",
   "version": "1.0.0",
   "description": "Reusable Playwright + TypeScript framework for API, UI and DB testing",
+  "license": "MIT",
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
