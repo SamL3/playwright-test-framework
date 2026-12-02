@@ -1,0 +1,23 @@
+{
+  "name": "playwright-test-framework",
+  "version": "1.0.0",
+  "description": "Reusable Playwright + TypeScript framework for API, UI and DB testing",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:api": "playwright test --project=api",
+    "test:ui": "playwright test --project=ui-chromium",
+    "test:db": "playwright test --project=db",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@faker-js/faker": "^10.6.0",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "dotenv": "^18.0.10",
+    "typescript": "^7.0.2",
+    "zod": "^4.6.7"
+  }
+}
