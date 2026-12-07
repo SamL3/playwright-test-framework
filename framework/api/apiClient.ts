@@ -1,6 +1,5 @@
 import { APIRequestContext, APIResponse, expect } from '@playwright/test';
-import { config } from '../config/env';
-import { Logger } from '../utils/logger';
+import { Logger } from '@core/utils/logger';
 
 export interface RequestOptions {
   data?: unknown;
@@ -20,31 +19,49 @@ export interface Exchange {
 }
 
 export interface ApiClientOptions {
+  /** Base URL every path is appended to, e.g. https://host/api */
+  baseUrl: string;
+  /** Full Authorization header value. Empty = send no Authorization header. */
   token?: string;
   /** Called after every request, e.g. to attach the exchange to the report. */
   onExchange?: (exchange: Exchange) => void | Promise<void>;
 }
 
 /**
- * Thin wrapper over Playwright's request context that adds:
- * base URL, default headers, auth, request/response logging and report hooks.
+ * Generic HTTP client over Playwright's request context. It knows nothing about
+ * any particular API: it adds the base URL, auth header, logging and report hooks.
  */
 export class ApiClient {
   private readonly log = new Logger('API');
   private token: string;
+  private readonly baseUrl: string;
   private readonly onExchange?: ApiClientOptions['onExchange'];
 
-  constructor(private readonly request: APIRequestContext, options: ApiClientOptions = {}) {
-    this.token = options.token ?? config.apiToken;
+  constructor(
+    private readonly request: APIRequestContext,
+    options: ApiClientOptions,
+  ) {
+    this.baseUrl = options.baseUrl;
+    this.token = options.token ?? '';
     this.onExchange = options.onExchange;
   }
 
-  setToken(token: string) { this.token = token; }
+  setToken(token: string) {
+    this.token = token;
+  }
 
-  get(path: string, opts: RequestOptions = {}) { return this.send('GET', path, opts); }
-  post(path: string, opts: RequestOptions = {}) { return this.send('POST', path, opts); }
-  put(path: string, opts: RequestOptions = {}) { return this.send('PUT', path, opts); }
-  delete(path: string, opts: RequestOptions = {}) { return this.send('DELETE', path, opts); }
+  get(path: string, opts: RequestOptions = {}) {
+    return this.send('GET', path, opts);
+  }
+  post(path: string, opts: RequestOptions = {}) {
+    return this.send('POST', path, opts);
+  }
+  put(path: string, opts: RequestOptions = {}) {
+    return this.send('PUT', path, opts);
+  }
+  delete(path: string, opts: RequestOptions = {}) {
+    return this.send('DELETE', path, opts);
+  }
 
   /** Assert the status code and return the parsed JSON body. */
   async json<T = any>(response: APIResponse, expectedStatus = 200): Promise<T> {
@@ -53,7 +70,7 @@ export class ApiClient {
   }
 
   private async send(method: string, path: string, opts: RequestOptions): Promise<APIResponse> {
-    const url = `${config.apiBaseUrl}${path}`;
+    const url = `${this.baseUrl}${path}`;
     const headers: Record<string, string> = {
       'Content-Type': 'application/json',
       ...(opts.auth !== false && this.token ? { Authorization: this.token } : {}),
@@ -74,7 +91,14 @@ export class ApiClient {
     const responseBody = await response.text();
     if (!response.ok()) this.log.warn('Non-OK response', responseBody);
 
-    await this.onExchange?.({ method, url, requestBody: opts.data, status: response.status(), durationMs, responseBody });
+    await this.onExchange?.({
+      method,
+      url,
+      requestBody: opts.data,
+      status: response.status(),
+      durationMs,
+      responseBody,
+    });
     return response;
   }
 }

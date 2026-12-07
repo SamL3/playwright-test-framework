@@ -1,0 +1,8 @@
+# Each pattern's owner is requested for review on PRs touching it.
+# Replace with real teams as the project grows, e.g. @your-org/qa-architects
+
+*                          @SamL3
+/framework/                @SamL3
+/tests/                    @SamL3
+/.github/                  @SamL3
+/perf/                     @SamL3

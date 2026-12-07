@@ -1,5 +1,5 @@
-import { config } from '../config/env';
-import { Logger } from '../utils/logger';
+import { DbSettings } from '@core/config/env';
+import { Logger } from '@core/utils/logger';
 
 /**
  * Database-agnostic contract. Tests depend on this interface, so swapping
@@ -19,16 +19,20 @@ export class PostgresClient implements DbClient {
   private pool: any;
   private readonly log = new Logger('DB');
 
+  constructor(private readonly settings: DbSettings) {}
+
   async connect() {
     let pg: any;
     try {
+      // Lazy load: the driver is optional and only needed when a DB test runs.
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
       pg = require('pg');
     } catch {
       throw new Error('Postgres driver missing. Run: npm i -D pg @types/pg');
     }
-    this.pool = new pg.Pool(config.db);
+    this.pool = new pg.Pool(this.settings);
     await this.pool.query('SELECT 1'); // fail fast on bad credentials
-    this.log.info(`Connected to ${config.db.host}:${config.db.port}/${config.db.database}`);
+    this.log.info(`Connected to ${this.settings.host}:${this.settings.port}/${this.settings.database}`);
   }
 
   /** Always use parameters ($1, $2) instead of string concatenation to avoid SQL injection. */
@@ -45,6 +49,6 @@ export class PostgresClient implements DbClient {
 }
 
 /** Single place to switch database engines. */
-export function createDbClient(): DbClient {
-  return new PostgresClient();
+export function createDbClient(settings: DbSettings): DbClient {
+  return new PostgresClient(settings);
 }

@@ -24,3 +24,10 @@ node_modules/
 Thumbs.db
 .vscode/
 .idea/
+
+# Allure
+allure-results/
+allure-report/
+
+# Local Claude Code settings (per person)
+.claude/settings.local.json

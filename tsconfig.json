@@ -5,7 +5,18 @@
     "types": ["node"],
     "strict": true,
     "esModuleInterop": true,
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "paths": {
+      "@core/*": ["./framework/core/*"],
+      "@api/*": ["./framework/api/*"],
+      "@ui/*": ["./framework/ui/*"],
+      "@db/*": ["./framework/db/*"],
+      "@auth/*": ["./framework/auth/*"],
+      "@perf/*": ["./framework/perf/*"],
+      "@fixtures/*": ["./framework/fixtures/*"],
+      "@conduit/*": ["./apps/conduit/*"],
+      "@wwposts/*": ["./apps/WWPosts/*"]
+    }
   },
-  "include": ["tests", "framework", "playwright.config.ts"]
+  "include": ["apps", "framework", "playwright.config.ts"]
 }

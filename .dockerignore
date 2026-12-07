@@ -1,0 +1,27 @@
+node_modules
+test-results
+playwright-report
+blob-report
+playwright/.cache
+playwright/.auth
+logs
+*.log
+
+.git
+.husky
+.vscode
+.idea
+
+# Secrets: pass at run time with --env-file or -e
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Allure
+allure-results/
+allure-report/
+
+# Local tool settings, not needed to run tests
+.claude

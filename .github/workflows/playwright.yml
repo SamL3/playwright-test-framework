@@ -1,0 +1,87 @@
+name: Playwright Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      test_env:
+        description: Target environment (matches environments/<name>.env)
+        default: dev
+
+env:
+  TEST_ENV: ${{ inputs.test_env || 'dev' }}
+  # Repository secrets (Settings > Secrets and variables > Actions). All optional:
+  # without them, tests that need a login are skipped.
+  USER_USERNAME: ${{ secrets.USER_USERNAME }}
+  USER_EMAIL: ${{ secrets.USER_EMAIL }}
+  USER_PASSWORD: ${{ secrets.USER_PASSWORD }}
+  SECOND_EMAIL: ${{ secrets.SECOND_EMAIL }}
+  SECOND_PASSWORD: ${{ secrets.SECOND_PASSWORD }}
+  API_TOKEN: ${{ secrets.API_TOKEN }}
+
+jobs:
+  quality:
+    name: Typecheck, lint, format
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run format:check
+
+  api:
+    name: API tests
+    needs: quality
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - run: npx playwright test --project='*-api' --project='*-perf'
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: api-reports
+          path: |
+            playwright-report/
+            test-results/
+            logs/
+          retention-days: 14
+
+  ui:
+    name: UI tests (shard ${{ matrix.shard }}/3)
+    needs: quality
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test --project='*-ui-chromium' --shard=${{ matrix.shard }}/3
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: ui-reports-${{ matrix.shard }}
+          path: |
+            playwright-report/
+            test-results/
+            logs/
+          retention-days: 14
