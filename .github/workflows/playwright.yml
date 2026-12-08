@@ -13,11 +13,13 @@ on:
 
 env:
   TEST_ENV: ${{ inputs.test_env || 'dev' }}
-  # Repository secrets (Settings > Secrets and variables > Actions). All optional:
-  # without them, tests that need a login are skipped.
+  # Repository secrets (Settings > Secrets and variables > Actions). All optional.
+  # Without them, tests that need a login are skipped, except where an app creates
+  # random accounts (RANDOM_ACCOUNTS=true, as for Conduit in dev).
   USER_USERNAME: ${{ secrets.USER_USERNAME }}
   USER_EMAIL: ${{ secrets.USER_EMAIL }}
   USER_PASSWORD: ${{ secrets.USER_PASSWORD }}
+  SECOND_USERNAME: ${{ secrets.SECOND_USERNAME }}
   SECOND_EMAIL: ${{ secrets.SECOND_EMAIL }}
   SECOND_PASSWORD: ${{ secrets.SECOND_PASSWORD }}
   API_TOKEN: ${{ secrets.API_TOKEN }}

@@ -11,14 +11,14 @@ The included sample app is **Conduit**, a public demo site (web: conduit.bondara
 
 ## Features
 
-| Area            | What you get                                                                                                                                     |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Area                  | What you get                                                                                                                                       |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Web (UI)**    | components -> pages -> flows -> `app` facade; multi-role logged-in sessions; network mocking; accessibility (axe); visual regression; web vitals |
-| **API**         | client with auth, logging and report attachments; one service class per API area; zod schema (contract) checks; multi-user sessions              |
-| **Hybrid**      | create data by API, verify in the UI (and the reverse)                                                                                           |
-| **Performance** | concurrent virtual users with p50/p95/p99 and thresholds, a safety guard, k6 scripts for real load                                               |
-| **Core**        | per-app, per-environment config, logger (secrets masked), random data (seedable), JSON helpers, wait/retry, cleanup registry                     |
-| **Quality**     | ESLint (enforces the generic/site boundary), Prettier, pre-commit hook, CODEOWNERS, PR template, GitHub Actions with sharding                    |
+| **API**         | client with auth, logging and report attachments; one service class per API area; zod schema (contract) checks; multi-user sessions                |
+| **Hybrid**      | create data by API, verify in the UI (and the reverse)                                                                                             |
+| **Performance** | concurrent virtual users with p50/p95/p99 and thresholds, a safety guard, k6 scripts for real load                                                 |
+| **Core**        | per-app, per-environment config, logger (secrets masked), random data (seedable), JSON helpers, wait/retry, cleanup registry                       |
+| **Quality**     | ESLint (enforces the generic/site boundary), Prettier, pre-commit hook, CODEOWNERS, PR template, GitHub Actions with sharding                      |
 
 ## Structure
 
@@ -55,7 +55,7 @@ Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the dependency rules and d
 | Node.js 22.18 or newer (24 recommended) | everything, including container runs | Allure sets this minimum          |
 | Network access to the sites under test  | everything                           | Conduit demo site and wwposts.com |
 | Podman or Docker                        | container runs only                  | Windows also needs WSL 2          |
-| Microsoft Edge                          | Edge tests only                      | `npx playwright install msedge`   |
+| Microsoft Edge                          | Edge tests only                      | `npx playwright install msedge` |
 
 ### Install
 
@@ -69,15 +69,15 @@ On Windows, run it in **Git Bash** (installed with Git). In PowerShell, plain `b
 
 [scripts/setup.sh](scripts/setup.sh) checks Git and Node.js, installs the packages and the pre-commit hook, installs the browsers (on Linux with their system libraries) and creates `.env`. It is safe to run again. Git, Node.js and Podman or Docker are not installed for you.
 
-| Option        | Effect                                                  |
-| ------------- | ------------------------------------------------------- |
+| Option          | Effect                                                  |
+| --------------- | ------------------------------------------------------- |
 | `--container` | prepare Podman or Docker instead of installing browsers |
 | `--edge`      | also install Microsoft Edge (direct runs only)          |
 | `--smoke`     | finish by running the smoke tests                       |
 | `--help`      | list the options                                        |
 
-| Command                                     | What it does                    |
-| ------------------------------------------- | ------------------------------- |
+| Command                                       | What it does                    |
+| --------------------------------------------- | ------------------------------- |
 | `bash scripts/setup.sh --smoke`             | direct runs, then check them    |
 | `bash scripts/setup.sh --container --smoke` | container runs, then check them |
 
@@ -109,38 +109,38 @@ The command ends with the test run's exit code, so a pipeline fails when tests f
 npm run container -- [--smoke | <script>] [Playwright options]
 ```
 
-| Part               | Meaning                                                                            |
-| ------------------ | ---------------------------------------------------------------------------------- |
-| `--`               | tells npm to pass what follows to the script. Required whenever you add anything   |
-| nothing            | runs `test:all`: every project on Chromium, Firefox, WebKit and Edge               |
-| `--smoke`          | runs `test:smoke`: tests tagged `@smoke`, API and Chromium only                    |
-| `<script>`         | a test script from `package.json`, such as `test:api`. Not together with `--smoke` |
-| Playwright options | passed on to `playwright test`                                                     |
+| Part               | Meaning                                                                                  |
+| ------------------ | ---------------------------------------------------------------------------------------- |
+| `--`             | tells npm to pass what follows to the script. Required whenever you add anything         |
+| nothing            | runs `test:all`: every project on Chromium, Firefox, WebKit and Edge                   |
+| `--smoke`        | runs `test:smoke`: tests tagged `@smoke`, API and Chromium only                      |
+| `<script>`       | a test script from `package.json`, such as `test:api`. Not together with `--smoke` |
+| Playwright options | passed on to `playwright test`                                                         |
 
 #### Useful Playwright options
 
-| Option                      | Effect                                                                               |
-| --------------------------- | ------------------------------------------------------------------------------------ |
+| Option                        | Effect                                                                                     |
+| ----------------------------- | ------------------------------------------------------------------------------------------ |
 | `--project="<pattern>"`     | only these projects, named `<app>-<area>` or `<app>-ui-<browser>`. `*` is a wildcard |
-| `--grep "<pattern>"`        | only tests whose title or tag matches. `a\|b` means a or b                           |
-| `--grep-invert "<pattern>"` | leave out tests that match                                                           |
-| `--workers=<n>`             | how many tests run at once (default in the container: 2)                             |
-| `--retries=<n>`             | retries for a failed test (default in the container: 2)                              |
-| `--repeat-each=<n>`         | run every test n times, to find unstable tests                                       |
-| `--max-failures=<n>`        | stop after n failures                                                                |
-| `--trace=on`                | record a trace for every test, not only on the first retry                           |
+| `--grep "<pattern>"`        | only tests whose title or tag matches. `a\|b` means a or b                                |
+| `--grep-invert "<pattern>"` | leave out tests that match                                                                 |
+| `--workers=<n>`             | how many tests run at once (default in the container: 2)                                   |
+| `--retries=<n>`             | retries for a failed test (default in the container: 2)                                    |
+| `--repeat-each=<n>`         | run every test n times, to find unstable tests                                             |
+| `--max-failures=<n>`        | stop after n failures                                                                      |
+| `--trace=on`                | record a trace for every test, not only on the first retry                                 |
 
 #### Examples
 
-| Command                                                            | Runs                                 |
-| ------------------------------------------------------------------ | ------------------------------------ |
+| Command                                                              | Runs                                 |
+| -------------------------------------------------------------------- | ------------------------------------ |
 | `npm run container`                                                | everything                           |
 | `npm run container -- --smoke`                                     | smoke tests                          |
 | `npm run container -- test:api`                                    | API tests                            |
 | `npm run container -- test:ui`                                     | UI tests on Chromium                 |
 | `npm run container -- --project="*-ui-firefox"`                    | UI tests on Firefox                  |
 | `npm run container -- --project="conduit-*"`                       | everything for one app               |
-| `npm run container -- --grep "@contract\|@security"`               | tests with either tag                |
+| `npm run container -- --grep "@contract\|@security"`                | tests with either tag                |
 | `npm run container -- --grep-invert "@perf"`                       | everything except performance checks |
 | `npm run container -- test:all apps/conduit/tests/ui/home.spec.ts` | one file, in every browser           |
 | `npm run container -- test:ui --retries=0 --max-failures=1`        | stop at the first failure            |
@@ -160,16 +160,16 @@ npm run container -- [--smoke | <script>] [Playwright options]
 
 Set these before the command. They are passed into the container.
 
-| Variable           | Effect                                  |
-| ------------------ | --------------------------------------- |
-| `TEST_ENV`         | `dev` (default) or `staging`            |
+| Variable             | Effect                                    |
+| -------------------- | ----------------------------------------- |
+| `TEST_ENV`         | `dev` (default) or `staging`          |
 | `TEST_APP`         | load only these apps, such as `conduit` |
 | `VISUAL=true`      | include `@visual` tests                 |
-| `NO_OPEN=true`     | create the report without opening it    |
-| `CONTAINER_ENGINE` | force `docker` or `podman`              |
+| `NO_OPEN=true`     | create the report without opening it      |
+| `CONTAINER_ENGINE` | force `docker` or `podman`            |
 
-| PowerShell command                                                     | What it does                              |
-| ---------------------------------------------------------------------- | ----------------------------------------- |
+| PowerShell command                                                       | What it does                              |
+| ------------------------------------------------------------------------ | ----------------------------------------- |
 | `$env:TEST_APP='WWPosts'; npm run container`                           | all tests of one app                      |
 | `$env:TEST_ENV='staging'; npm run container -- --smoke`                | smoke tests against staging               |
 | `Remove-Item Env:TEST_APP, Env:TEST_ENV -ErrorAction SilentlyContinue` | clear them: they stay set in the terminal |
@@ -186,22 +186,22 @@ With `TEST_APP` set, reports are written one folder down. The Allure report stil
 
 ### Directly on the machine
 
-| Command                                       | Runs                                              |
-| --------------------------------------------- | ------------------------------------------------- |
-| `npm test`                                    | API + DB + UI (Chromium)                          |
-| `npm run test:all`                            | every project: Chromium, Firefox, WebKit and Edge |
-| `npm run test:api`                            | API tests                                         |
-| `npm run test:ui`                             | UI tests (Chromium)                               |
-| `npm run test:db`                             | database tests                                    |
-| `npm run test:smoke`                          | tests tagged `@smoke`                             |
-| `npm run test:perf`                           | small concurrency checks                          |
-| `npm run test:visual`                         | visual regression (opt-in)                        |
+| Command                                             | Runs                                              |
+| --------------------------------------------------- | ------------------------------------------------- |
+| `npm test`                                        | API + DB + UI (Chromium)                          |
+| `npm run test:all`                                | every project: Chromium, Firefox, WebKit and Edge |
+| `npm run test:api`                                | API tests                                         |
+| `npm run test:ui`                                 | UI tests (Chromium)                               |
+| `npm run test:db`                                 | database tests                                    |
+| `npm run test:smoke`                              | tests tagged `@smoke`                           |
+| `npm run test:perf`                               | small concurrency checks                          |
+| `npm run test:visual`                             | visual regression (opt-in)                        |
 | `npm run typecheck` / `lint` / `format:check` | quality checks                                    |
 
 ### Narrowing a run
 
-| Command                                                   | What it does                                 |
-| --------------------------------------------------------- | -------------------------------------------- |
+| Command                                                     | What it does                                 |
+| ----------------------------------------------------------- | -------------------------------------------- |
 | `npx playwright test --project="conduit-*"`               | one app                                      |
 | `npx playwright test --project="*-ui-firefox"`            | one browser: chromium, firefox, webkit, edge |
 | `npx playwright test --grep "@api" --grep-invert "@perf"` | by tag                                       |
@@ -212,14 +212,14 @@ With `TEST_APP` set, reports are written one folder down. The Allure report stil
 
 ### Settings for one run
 
-| Variable      | Effect                                                                        |
-| ------------- | ----------------------------------------------------------------------------- |
+| Variable        | Effect                                                                              |
+| --------------- | ----------------------------------------------------------------------------------- |
 | `TEST_ENV`    | which `environments/*.<env>.env` files are read: `dev` (default) or `staging` |
-| `TEST_APP`    | load only these apps, for example `conduit,WWPosts`                           |
-| `VISUAL=true` | include `@visual` tests                                                       |
+| `TEST_APP`    | load only these apps, for example `conduit,WWPosts`                               |
+| `VISUAL=true` | include `@visual` tests                                                           |
 
-| Shell      | Command                             | Note                         |
-| ---------- | ----------------------------------- | ---------------------------- |
+| Shell      | Command                               | Note                         |
+| ---------- | ------------------------------------- | ---------------------------- |
 | Bash       | `TEST_ENV=staging npm test`         | applies to this command only |
 | PowerShell | `$env:TEST_ENV='staging'; npm test` | stays set in the terminal    |
 | PowerShell | `Remove-Item Env:TEST_ENV`          | removes it                   |
@@ -230,15 +230,15 @@ The same variables work with `npm run container`.
 
 Baseline images depend on the operating system and none are committed yet, so the first run fails while creating them.
 
-| Command                                     | What it does                                        |
-| ------------------------------------------- | --------------------------------------------------- |
+| Command                                       | What it does                                        |
+| --------------------------------------------- | --------------------------------------------------- |
 | `npm run test:visual -- --update-snapshots` | create or refresh baselines, then review the images |
 | `npm run test:visual`                       | compare                                             |
 
 ## Viewing results
 
-| Report                                       | How to open                                       |
-| -------------------------------------------- | ------------------------------------------------- |
+| Report                                       | How to open                                         |
+| -------------------------------------------- | --------------------------------------------------- |
 | Playwright HTML: errors, screenshots, traces | `npm run report`                                  |
 | Allure: charts                               | see below (`npm run container` does this for you) |
 | JUnit XML for CI dashboards                  | `test-results/junit.xml`                          |
@@ -254,8 +254,8 @@ For direct runs, delete `allure-results/` first, otherwise results of earlier ru
 
 Every folder in `apps/` is loaded, so one run tests them side by side. Projects are named `<app>-<area>`, such as `conduit-api` or `WWPosts-ui-chromium`.
 
-| Command                                         | What it does         |
-| ----------------------------------------------- | -------------------- |
+| Command                                           | What it does         |
+| ------------------------------------------------- | -------------------- |
 | `npx playwright test --project="conduit-*"`     | one app              |
 | `npx playwright test --project="*-ui-chromium"` | one area, every app  |
 | `TEST_APP=conduit,WWPosts npm test`             | load only these apps |
@@ -270,12 +270,12 @@ In VS Code, tick the projects you want in the Testing view's Playwright panel.
 
 For a variable `X` of app `conduit`, the first value found wins:
 
-| Order | Where                             | Applies to |
-| ----- | --------------------------------- | ---------- |
+| Order | Where                                 | Applies to |
+| ----- | ------------------------------------- | ---------- |
 | 1     | `CONDUIT_X` in environment/`.env` | this app   |
 | 2     | `X` in environment/`.env`         | every app  |
-| 3     | `environments/conduit.<env>.env`  | this app   |
-| 4     | `environments/shared.<env>.env`   | every app  |
+| 3     | `environments/conduit.<env>.env`    | this app   |
+| 4     | `environments/shared.<env>.env`     | every app  |
 
 Logging and `PERF_*` settings belong to the whole run: set them without a prefix, in the environment, `.env` or the shared file.
 

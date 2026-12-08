@@ -58,7 +58,7 @@ function appProjects(app: string): Project[] {
     ...setup,
     ...project('api', 'api'),
     ...project('db', 'db'),
-    ...project('perf', 'perf', { fullyParallel: false }),
+     ...project('perf', 'perf', { fullyParallel: false }),
     ...Object.entries(browsers).flatMap(([browser, device]) => project(`ui-${browser}`, 'ui', { use: device })),
   ];
 }
